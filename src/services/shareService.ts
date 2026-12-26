@@ -56,7 +56,7 @@ class ShareService {
       event.description || "",
       event.significance ? `\n✨ Significance: ${event.significance}` : "",
       "",
-      "📱 Hindu Vrat & Utsav Calendar 2026",
+      "📱 Hindu Vrat & Utsav Calendar 2027",
     ]
       .filter(Boolean)
       .join("\n");
@@ -84,7 +84,7 @@ class ShareService {
       "",
       event.description || "",
       "",
-      "📱 Hindu Vrat & Utsav Calendar 2026",
+      "📱 Hindu Vrat & Utsav Calendar 2027",
     ]
       .filter(Boolean)
       .join("\n");
@@ -123,7 +123,7 @@ class ShareService {
     return [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Hindu Calendar 2026//EN",
+      "PRODID:-//Hindu Calendar 2027//EN",
       "BEGIN:VEVENT",
       `UID:${event.date}-${event.title.replace(/\s+/g, "-")}@hinducalendar`,
       `DTSTAMP:${now}`,

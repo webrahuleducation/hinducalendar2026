@@ -1,5 +1,5 @@
 import { CalendarEvent } from "@/types/calendar";
-import { hinduEvents2026, getEventsForDate, getEventsForMonth, hasEvents } from "@/data/hinduEvents2026";
+import { hinduEvents2027, getEventsForDate, getEventsForMonth, hasEvents } from "@/data/hinduEvents2027";
 
 export interface PredefinedEventFilters {
   type?: "vrat" | "utsav";
@@ -9,18 +9,18 @@ export interface PredefinedEventFilters {
 
 export const predefinedEventService = {
   getAllEvents(): CalendarEvent[] {
-    return hinduEvents2026;
+    return hinduEvents2027;
   },
 
   getEventById(id: string): CalendarEvent | undefined {
-    return hinduEvents2026.find(event => event.id === id);
+    return hinduEvents2027.find(event => event.id === id);
   },
 
   getEventsForDate(date: string): CalendarEvent[] {
     return getEventsForDate(date);
   },
 
-  getEventsForMonth(month: number, year: number = 2026): CalendarEvent[] {
+  getEventsForMonth(month: number, year: number = 2027): CalendarEvent[] {
     return getEventsForMonth(month, year);
   },
 
@@ -29,7 +29,7 @@ export const predefinedEventService = {
   },
 
   getFilteredEvents(filters: PredefinedEventFilters): CalendarEvent[] {
-    let events = [...hinduEvents2026];
+    let events = [...hinduEvents2027];
 
     if (filters.type) {
       events = events.filter(e => e.type === filters.type);
@@ -53,16 +53,16 @@ export const predefinedEventService = {
   },
 
   getVrats(): CalendarEvent[] {
-    return hinduEvents2026.filter(e => e.type === "vrat");
+    return hinduEvents2027.filter(e => e.type === "vrat");
   },
 
   getUtsavs(): CalendarEvent[] {
-    return hinduEvents2026.filter(e => e.type === "utsav");
+    return hinduEvents2027.filter(e => e.type === "utsav");
   },
 
   getUpcomingEvents(limit = 5): CalendarEvent[] {
     const today = new Date().toISOString().split("T")[0];
-    return hinduEvents2026
+    return hinduEvents2027
       .filter(e => e.date >= today)
       .slice(0, limit);
   },
@@ -71,7 +71,7 @@ export const predefinedEventService = {
     if (!query.trim()) return [];
     
     const searchLower = query.toLowerCase();
-    return hinduEvents2026.filter(
+    return hinduEvents2027.filter(
       e =>
         e.title.toLowerCase().includes(searchLower) ||
         e.description?.toLowerCase().includes(searchLower)

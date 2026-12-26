@@ -11,7 +11,7 @@ interface HeaderProps {
 }
 
 export function Header({ 
-  title = "Hindu Calendar 2026", 
+  title = "Hindu Calendar 2027", 
   showBack = false, 
   rightElement,
   className 

@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/contexts/AuthContext";
 import { eventService, CustomEvent } from "@/services/eventService";
-import { hinduEvents2026, getLocalizedEventTitle, getLocalizedEventDescription } from "@/data/hinduEvents2026";
+import { hinduEvents2027, getLocalizedEventTitle, getLocalizedEventDescription } from "@/data/hinduEvents2027";
 import { format, parseISO, isAfter, isBefore, addDays } from "date-fns";
 import { formatLocalized, toLocaleDigits } from "@/i18n/format";
 import { Calendar, Star, Clock, ChevronRight, Plus, Sparkles, Bell, History, ChevronDown } from "lucide-react";
@@ -45,7 +45,7 @@ export default function EventsPage() {
   const today = new Date();
   const todayStr = format(today, "yyyy-MM-dd");
   const thirtyDaysLater = addDays(today, 30);
-  const upcomingPredefined = hinduEvents2026.filter(event => {
+  const upcomingPredefined = hinduEvents2027.filter(event => {
     const eventDate = parseISO(event.date);
     return isAfter(eventDate, today) && isBefore(eventDate, thirtyDaysLater);
   }).slice(0, 10);
@@ -57,7 +57,7 @@ export default function EventsPage() {
   const remindedPredefined = reminders
     .filter(r => r.reminder_enabled && r.event_date >= todayStr)
     .map(r => {
-      const source = hinduEvents2026.find(e => e.id === r.event_id);
+      const source = hinduEvents2027.find(e => e.id === r.event_id);
       return {
         id: r.event_id,
         date: r.event_date,
@@ -198,7 +198,7 @@ export default function EventsPage() {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="font-medium">{t("events.browseAll")}</p>
-                        <p className="text-sm text-muted-foreground">{toLocaleDigits(hinduEvents2026.length, language)} {t("events.browseAllDesc")}</p>
+                        <p className="text-sm text-muted-foreground">{toLocaleDigits(hinduEvents2027.length, language)} {t("events.browseAllDesc")}</p>
                       </div>
                       <ChevronRight className="h-5 w-5 text-muted-foreground" />
                     </div>

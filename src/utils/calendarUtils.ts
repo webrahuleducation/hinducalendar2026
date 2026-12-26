@@ -68,9 +68,9 @@ export function getMonthDays(month: number, year: number): CalendarDay[] {
   return result;
 }
 
-// Generate data for all 12 months of 2026
-export function generateYear2026Data(): MonthData[] {
-  const year = 2026;
+// Generate data for all 12 months of the 2027 calendar.
+export function generateYear2027Data(): MonthData[] {
+  const year = 2027;
   return Array.from({ length: 12 }, (_, month) => ({
     month,
     year,
@@ -97,5 +97,5 @@ export function parseDateFromUrl(dateStr: string): Date {
 
 // Get month name
 export function getMonthName(month: number): string {
-  return format(new Date(2026, month), "MMMM");
+  return format(new Date(2027, month), "MMMM");
 }

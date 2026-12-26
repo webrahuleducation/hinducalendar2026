@@ -2,7 +2,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { EventCard } from "@/components/events";
 import { Button } from "@/components/ui/button";
-import { getEventsForDate } from "@/data/hinduEvents2026";
+import { getEventsForDate } from "@/data/hinduEvents2027";
 import { parseDateFromUrl, formatDateForUrl } from "@/utils/calendarUtils";
 import { format, addDays, subDays } from "date-fns";
 import { formatLocalized } from "@/i18n/format";

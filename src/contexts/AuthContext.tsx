@@ -69,7 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         },
         body: JSON.stringify({
           tokens: tokens.map((t) => t.token),
-          title: "🙏 Welcome to Hindu Calendar 2026",
+          title: "🙏 Welcome to Hindu Calendar 2027",
           body: `Jai Shree Ram, ${name}! 🕉️ Your spiritual companion is ready.`,
           data: { url: "/calendar" },
         }),

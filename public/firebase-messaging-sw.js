@@ -17,7 +17,7 @@ const messaging = firebase.messaging();
 messaging.onBackgroundMessage((payload) => {
   console.log("[firebase-messaging-sw.js] Background message received:", payload);
 
-  const notificationTitle = payload.notification?.title || "Hindu Calendar 2026";
+  const notificationTitle = payload.notification?.title || "Hindu Calendar 2027";
   const notificationOptions = {
     body: payload.notification?.body || "You have a new notification",
     icon: "/icons/icon-192x192.png",

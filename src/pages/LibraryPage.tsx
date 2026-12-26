@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { hinduEvents2026, getLocalizedEventTitle, getLocalizedEventDescription } from "@/data/hinduEvents2026";
+import { hinduEvents2027, getLocalizedEventTitle, getLocalizedEventDescription } from "@/data/hinduEvents2027";
 import { CalendarEvent } from "@/types/calendar";
 import { monthTranslationKeys } from "@/i18n/months";
 import { toLocaleDigits } from "@/i18n/format";
@@ -23,7 +23,7 @@ export default function LibraryPage() {
   const [activeTab, setActiveTab] = useState<"all" | "vrat" | "utsav">("all");
 
   const filteredEvents = useMemo(() => {
-    let events = [...hinduEvents2026];
+    let events = [...hinduEvents2027];
     if (activeTab !== "all") events = events.filter(e => e.type === activeTab);
     if (selectedMonth !== "all") {
       const monthNum = parseInt(selectedMonth);
@@ -56,8 +56,8 @@ export default function LibraryPage() {
   }, [filteredEvents]);
 
   const handleEventClick = (event: CalendarEvent) => navigate(`/day/${event.date}`);
-  const totalVrats = hinduEvents2026.filter(e => e.type === "vrat").length;
-  const totalUtsavs = hinduEvents2026.filter(e => e.type === "utsav").length;
+  const totalVrats = hinduEvents2027.filter(e => e.type === "vrat").length;
+  const totalUtsavs = hinduEvents2027.filter(e => e.type === "utsav").length;
   const months = Array.from({ length: 12 }, (_, i) => ({ value: String(i), label: t(monthTranslationKeys[i]) }));
 
   return (
@@ -79,7 +79,7 @@ export default function LibraryPage() {
           </div>
           <div className="w-px bg-border" />
           <div className="text-center">
-            <p className="text-2xl font-bold text-accent">{toLocaleDigits(hinduEvents2026.length, language)}</p>
+            <p className="text-2xl font-bold text-accent">{toLocaleDigits(hinduEvents2027.length, language)}</p>
             <p className="text-xs text-muted-foreground">{t("events.all")}</p>
           </div>
         </div>
@@ -123,7 +123,7 @@ export default function LibraryPage() {
             {Object.entries(groupedEvents).sort(([a], [b]) => Number(a) - Number(b)).map(([month, events]) => (
               <section key={month}>
                 <h2 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
-                  <Calendar className="h-4 w-4" />{t(monthTranslationKeys[Number(month)])} {toLocaleDigits(2026, language)}
+                  <Calendar className="h-4 w-4" />{t(monthTranslationKeys[Number(month)])} {toLocaleDigits(2027, language)}
                   <Badge variant="secondary" className="ml-auto">{toLocaleDigits(events.length, language)}</Badge>
                 </h2>
                 <div className="space-y-2">
@@ -135,7 +135,7 @@ export default function LibraryPage() {
         ) : (
           <div className="space-y-2">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-sm font-medium text-muted-foreground">{t(monthTranslationKeys[Number(selectedMonth)])} {toLocaleDigits(2026, language)}</h2>
+              <h2 className="text-sm font-medium text-muted-foreground">{t(monthTranslationKeys[Number(selectedMonth)])} {toLocaleDigits(2027, language)}</h2>
               <Badge variant="secondary">{filteredEvents.length} events</Badge>
             </div>
             {filteredEvents.map(event => (<EventListItem key={event.id} event={event} onClick={handleEventClick} />))}

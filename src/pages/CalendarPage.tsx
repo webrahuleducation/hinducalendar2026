@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { FloatingActionButton } from "@/components/layout/FloatingActionButton";
 import { MonthCalendar, MonthSelector, TodayButton } from "@/components/calendar";
-import { generateYear2026Data, formatDateForUrl } from "@/utils/calendarUtils";
+import { generateYear2027Data, formatDateForUrl } from "@/utils/calendarUtils";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useRealtimeEvents } from "@/hooks/useRealtimeEvents";
 import { useAuth } from "@/contexts/AuthContext";
@@ -15,7 +15,7 @@ export default function CalendarPage() {
   const { t } = useLanguage();
   const { user } = useAuth();
   const { events: customEvents } = useRealtimeEvents();
-  const [baseYearData] = useState(() => generateYear2026Data());
+  const [baseYearData] = useState(() => generateYear2027Data());
 
   // Merge custom events into calendar data
   const yearData = useMemo(() => {
@@ -41,7 +41,7 @@ export default function CalendarPage() {
   }, [baseYearData, customEvents]);
   const [currentVisibleMonth, setCurrentVisibleMonth] = useState(() => {
     const now = new Date();
-    if (now.getFullYear() === 2026) return now.getMonth();
+    if (now.getFullYear() === 2027) return now.getMonth();
     return 0;
   });
 
@@ -72,7 +72,7 @@ export default function CalendarPage() {
   useEffect(() => {
     if (didInitialScroll.current) return;
     const now = new Date();
-    const month = now.getFullYear() === 2026 ? now.getMonth() : 0;
+    const month = now.getFullYear() === 2027 ? now.getMonth() : 0;
     const id = requestAnimationFrame(() => {
       didInitialScroll.current = true;
       if (month > 0) scrollToMonth(month, "auto");
@@ -82,7 +82,7 @@ export default function CalendarPage() {
 
   const scrollToToday = useCallback(() => {
     const now = new Date();
-    const month = now.getFullYear() === 2026 ? now.getMonth() : 0;
+    const month = now.getFullYear() === 2027 ? now.getMonth() : 0;
     scrollToMonth(month);
   }, [scrollToMonth]);
 
