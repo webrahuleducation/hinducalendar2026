@@ -24,7 +24,7 @@ import { formatLocalized } from "@/i18n/format";
 import { useShare } from "@/hooks/useShare";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { getLocalizedEventTitle, getLocalizedEventDescription } from "@/data/hinduEvents2026";
+import { getLocalizedEventTitle, getLocalizedEventDescription } from "@/data/hinduEvents2027";
 
 interface EventCardProps {
   event: CalendarEvent;

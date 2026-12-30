@@ -9,7 +9,7 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="mb-3 text-xl font-semibold text-foreground">Welcome</h2>
             <p>
-              Hindu Calendar 2026 ("we", "our", or "the app") is a free calendar application that helps you keep track of Hindu festivals, vrats, utsavs, and personal events. We built this app because we genuinely care about making it easy for people to stay connected with their traditions. This privacy policy explains, in plain language, what information we collect, why we collect it, and how we keep it safe.
+              Hindu Calendar ("we", "our", or "the app") is a free calendar application that helps you keep track of Hindu festivals, vrats, utsavs, and personal events. We built this app because we genuinely care about making it easy for people to stay connected with their traditions. This privacy policy explains, in plain language, what information we collect, why we collect it, and how we keep it safe.
             </p>
           </section>
 

@@ -9,7 +9,7 @@ export default function TermsOfServicePage() {
           <section>
             <h2 className="mb-3 text-xl font-semibold text-foreground">What This App Is</h2>
             <p>
-              Hindu Calendar 2026 is a free web application that provides a calendar of Hindu festivals, vrats, and utsavs for the year 2026. It also lets you create personal events, set reminders, and customize your experience. By using this app, you agree to the terms outlined below. They're straightforward - we've kept the legalese to a minimum.
+              Hindu Calendar is a free web application that provides an annual calendar of Hindu festivals, vrats, and utsavs. It also lets you create personal events, set reminders, and customize your experience. By using this app, you agree to the terms outlined below. They're straightforward - we've kept the legalese to a minimum.
             </p>
           </section>
 

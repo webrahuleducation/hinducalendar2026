@@ -1,5 +1,5 @@
 import { CalendarDay, MonthData } from "@/types/calendar";
-import { getEventsForDate } from "@/data/hinduEvents2026";
+import { getEventsForDate } from "@/data/hinduEvents2027";
 import {
   startOfMonth,
   endOfMonth,

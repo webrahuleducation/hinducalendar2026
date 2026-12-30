@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { MonthData } from "@/types/calendar";
 import { CalendarDayCell } from "./CalendarDayCell";
-import { getEventsForMonth, getLocalizedEventTitle } from "@/data/hinduEvents2026";
+import { getEventsForMonth, getLocalizedEventTitle } from "@/data/hinduEvents2027";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/contexts/LanguageContext";

@@ -6,7 +6,7 @@ import {
   cacheEvents,
   getCachedEvents,
 } from "@/lib/offlineStorage";
-import { hinduEvents2026 } from "@/data/hinduEvents2026";
+import { hinduEvents2027 } from "@/data/hinduEvents2027";
 import { useToast } from "@/hooks/use-toast";
 
 export function useOffline() {
@@ -24,7 +24,7 @@ export function useOffline() {
   // Cache predefined events for offline use
   const cacheAllEvents = useCallback(async () => {
     try {
-      await cacheEvents(hinduEvents2026);
+      await cacheEvents(hinduEvents2027);
     } catch (error) {
       console.error("Failed to cache events:", error);
     }

@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback } from "react";
 import { CalendarEvent } from "@/types/calendar";
-import { hinduEvents2026 } from "@/data/hinduEvents2026";
+import { hinduEvents2027, getLocalizedEventTitle, getLocalizedEventDescription } from "@/data/hinduEvents2027";
 import { CustomEvent } from "@/services/eventService";
 import { parseISO } from "date-fns";
 
@@ -36,7 +36,7 @@ export function useSearch(customEvents: CustomEvent[] = []) {
   }, []);
 
   const filteredPredefinedEvents = useMemo(() => {
-    let events = [...hinduEvents2026];
+    let events = [...hinduEvents2027];
 
     // Filter by type
     if (filters.type !== "all" && filters.type !== "custom") {
@@ -66,6 +66,8 @@ export function useSearch(customEvents: CustomEvent[] = []) {
         (e) =>
           e.title.toLowerCase().includes(query) ||
           e.description?.toLowerCase().includes(query) ||
+          getLocalizedEventTitle(e.id, "hi")?.toLowerCase().includes(query) ||
+          getLocalizedEventDescription(e.id, "hi")?.toLowerCase().includes(query) ||
           e.significance?.toLowerCase().includes(query)
       );
     }
@@ -142,7 +144,7 @@ export function useSearch(customEvents: CustomEvent[] = []) {
     const query = filters.query.toLowerCase();
     const suggestions = new Set<string>();
 
-    hinduEvents2026.forEach((event) => {
+    hinduEvents2027.forEach((event) => {
       if (event.title.toLowerCase().includes(query)) {
         suggestions.add(event.title);
       }

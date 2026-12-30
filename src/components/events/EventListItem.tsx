@@ -6,7 +6,7 @@ import { parseISO } from "date-fns";
 import { formatLocalized } from "@/i18n/format";
 import { ChevronRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { getLocalizedEventTitle, getLocalizedEventDescription } from "@/data/hinduEvents2026";
+import { getLocalizedEventTitle, getLocalizedEventDescription } from "@/data/hinduEvents2027";
 
 interface EventListItemProps {
   event: CalendarEvent;
